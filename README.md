@@ -80,3 +80,15 @@ If the ratio is below 1.4, I will report that the winter gap did not replicate.
   The highest daily mean was 61.6 µg/m³ on 28 October.
 
 ![October 2026](docs/fig_october.png)
+
+**November 2026: result of the pre-registered check**
+
+- Network median 24.4 µg/m³ vs model median 14.1 µg/m³
+  over 720 matched hours: ratio 1.74 (threshold 1.4).
+  The pre-registered prediction held.
+- Weekly ratios ranged from 1.3 (16–22 Nov) to 2.3 (2–8 Nov).
+- For hours with model RH < 80%, the ratio was 1.67.
+- The daily mean exceeded the WHO 24-hour guideline (15 µg/m³) on 25 of 30 days.
+- The highest daily mean was 103.7 µg/m³ on 15 November. All five sensors reported
+  for all 24 hours that day, and even the lowest one (36.2 µg/m³) was above
+  the November network median.
