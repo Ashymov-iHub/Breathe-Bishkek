@@ -9,24 +9,30 @@ This repository collects that record.
 
 ## What it does
 
-Every hour, a GitHub Action pulls current air quality and weather
-for Bishkek and appends one row to `data/bishkek_air.csv`.
+A GitHub Action is scheduled every 3 hours. In practice GitHub runs only part of the
+scheduled jobs, so the file gets about 2–4 rows per day. Each run appends one row to
+`data/bishkek_air.csv`.
 
 | Column | Meaning |
 |---|---|
-| `time` | Timestamp of the reading (Asia/Bishkek) |
+| `time` | Hour of the model value (Asia/Bishkek) |
 | `collected_at` | When the script ran |
-| `pm2_5`, `pm10`, `co` | Pollutant concentrations, µg/m³ |
-| `temp`, `humidity`, `wind`, `pressure` | Weather conditions |
+| `model_pm2_5`, `model_pm10`, `model_co` | Open-Meteo (CAMS) model values, µg/m³ |
+| `sensor_count` | Number of sensor.community sensors that reported |
+| `sensor_pm2_5_median`, `_min`, `_max`, `sensor_pm10_median` | Latest readings across those sensors, µg/m³ |
+| `sensor_raw` | Latest PM2.5 reading per sensor ID |
+| `temp`, `humidity`, `wind`, `pressure` | Model weather: °C, %, km/h, hPa |
 
-## Data source
+## Data sources
 
-[Open-Meteo](https://open-meteo.com) air quality and forecast APIs.
+- [Open-Meteo](https://open-meteo.com): modelled air quality (CAMS) and weather. These are model values, not measurements.
+- [sensor.community](https://sensor.community): low-cost SDS011 sensors run by volunteers. Not calibrated against a reference monitor.
+
+`bishkek_history.csv` holds hourly Open-Meteo values from 2022-01-01; PM values start on 2022-08-04.
 
 ## Status
 
-Collecting data since August 2026. Analysis to follow once enough
-of the heating season is covered.
+Collecting since 27 August 2026; sensors added on 8 September 2026.
 
 ---
 
